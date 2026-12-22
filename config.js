@@ -57,11 +57,39 @@ window.CONFIG = {
     { foto: "gamba-polinesiana", w: 479, h: 715, piccola: 320, titolo: "Motivi polinesiani e geometrici", tipi: ["geometrico"] },
     { foto: "polso", w: 479, h: 508, piccola: 320, titolo: "Nuova vita a un vecchio tatuaggio", tipi: ["ornamentale", "ripartire"] },
     { foto: "elefante", w: 299, h: 447, titolo: "Restyling: elefante", tipi: ["figure", "ripartire"] },
-    { foto: "manica-mandala", w: 479, h: 357, piccola: 320, titolo: "Mandala sul braccio", artista: "francesca", tipi: ["ornamentale"] }
+    { foto: "manica-mandala", w: 479, h: 357, piccola: 320, titolo: "Mandala sul braccio", artista: "francesca", tipi: ["ornamentale"] },
+    /* soloStile: foto piccole o di confronto, si vedono solo dentro gli stili */
+    { foto: "daruma", w: 237, h: 249, titolo: "Daruma", tipi: [], soloStile: true },
+    { foto: "carpa", w: 231, h: 373, titolo: "Carpa e onde", tipi: [], soloStile: true },
+    { foto: "coverup-fiori", w: 178, h: 377, titolo: "Cover up ornamentale con fiori", tipi: [], soloStile: true },
+    { foto: "coverup-cuore", w: 170, h: 378, titolo: "Piccolo cover up a cuore", tipi: [], soloStile: true },
+    { foto: "rose-prima", w: 518, h: 692, titolo: "Prima del restyling: rose a contorno", tipi: [], soloStile: true }
+  ],
+
+  /* STILI: i 9 riquadri di "Cosa facciamo".
+     copertina: foto del riquadro · testa: foto grandi in cima alla vista (una o due) · altri: le altre foto, senza ripetere quelle in testa */
+  stili: [
+    { id: "ornamentale", nome: "Mandala e ornamentale", copertina: "hamsa", pos: "50% 45%", frase: "Simmetrie, petali e puntini che seguono la forma del corpo.",
+      testa: ["hamsa"], altri: ["ornamentale", "manica-geometrica", "rose-dopo", "donna-gatto", "polso", "manica-mandala"] },
+    { id: "floreale", nome: "Floreale", copertina: "peonie", pos: "30% 100%", frase: "Peonie, rose e rami, a linea sottile o con le ombre.",
+      testa: ["peonie"], altri: ["rose-dopo", "cicatrice"] },
+    { id: "geometrico", nome: "Geometrico e polinesiano", copertina: "manica-geometrica", pos: "50% 45%", frase: "Moduli che si ripetono e si incastrano, fino ai motivi polinesiani.",
+      testa: ["manica-geometrica", "gamba-polinesiana"], altri: [] },
+    { id: "giapponese", nome: "Giapponese", copertina: "daruma", pos: "50% 30%", frase: "Daruma, carpe e onde, a colori pieni.",
+      testa: ["daruma", "carpa"], altri: [] },
+    { id: "tradizionale", nome: "Tradizionale", copertina: "fabio-schiena", pos: "50% 45%", frase: "Contorni decisi, neri pieni e pochi colori forti.",
+      testa: ["fabio-schiena", "fabio-braccio"], altri: [] },
+    { id: "figure", nome: "Figure e animali", copertina: "gatto", pos: "50% 60%", frase: "Persone, gatti, elefanti, guardiani: ogni soggetto disegnato a modo suo.",
+      testa: ["gatto"], altri: ["donna-gatto", "guardiano", "elefante", "fabio-schiena", "fabio-braccio"] },
+    { id: "cover-up", nome: "Cover up", copertina: "coverup-fiori", pos: "50% 45%", frase: "Un disegno nuovo al posto di quello vecchio. Prima guardiamo cosa c’è sotto e quanto spazio serve.",
+      testa: ["coverup-fiori", "coverup-cuore"], altri: [] },
+    { id: "restyling", nome: "Restyling", copertina: "rose-dopo", pos: "30% 60%", frase: "A volte è meglio non coprire. Il vecchio tatuaggio resta e si migliora, con ombre e dettagli nuovi.",
+      testa: ["rose-prima", "rose-dopo"], segni: ["Prima", "Dopo"], altri: ["elefante", "polso"] },
+    { id: "cicatrici", nome: "Tatuaggi su cicatrici", copertina: "cicatrice", pos: "36% 50%", frase: "Ogni cicatrice è diversa. Si guarda di persona, con calma, e si decide insieme. A volte la risposta è aspettare.",
+      testa: ["cicatrice"], altri: [] }
   ],
 
   modulo: {
-    tipi: ["Tatuaggio nuovo", "Cover up", "Restyling", "Ne parliamo di persona"],
     zone: ["Braccio", "Avambraccio", "Polso o mano", "Spalla", "Schiena", "Petto o costato", "Pancia o fianco", "Coscia", "Polpaccio", "Caviglia o piede", "Altro", "Non so ancora"],
     misure: ["Fino a 5 cm", "Da 5 a 15 cm", "Oltre 15 cm", "Non so ancora"]
   },

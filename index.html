@@ -17,10 +17,12 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hanken-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script>(function(h){h.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('moto');setTimeout(function(){h.classList.add('pronto')},3000)})(document.documentElement)</script>
 </head>
 <body>
+<!-- Sfondo fermo: sta dietro a tutta la pagina -->
+<div class="fondo" data-luce="0" aria-hidden="true"><i></i><i></i><i></i><img class="fondo__mandala" src="assets/mandala.svg" width="1024" height="1024" alt="" decoding="async"></div>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
 <header class="testata" data-testata>
@@ -86,33 +88,9 @@
 <section class="sezione servizi" id="servizi" aria-labelledby="servizi-titolo">
   <header class="testa">
     <h2 id="servizi-titolo">Cosa facciamo</h2>
-    <p>Gli stili che vedi nei nostri lavori, e tre modi di ripartire da quello che hai già sulla pelle.</p>
+    <p>Scegli uno stile: si apre con tutti i suoi lavori.</p>
   </header>
-  <div class="evidenza">
-    <article>
-      <div class="evidenza__foto rivela"><img src="assets/img/mini-coverup.webp" width="178" height="377" alt="Cover up ornamentale con fiori sul braccio" loading="lazy" decoding="async"></div>
-      <div><h3>Cover up</h3><p>Un disegno nuovo al posto di quello vecchio. Prima guardiamo cosa c’è sotto: quanto è scuro, quanto è grande, quanto spazio serve intorno.</p></div>
-    </article>
-    <article class="evidenza__due">
-      <div class="evidenza__foto evidenza__foto--due rivela">
-        <div><img src="assets/img/rose-prima.webp" width="518" height="692" alt="Prima: rose tatuate a contorno" loading="lazy" decoding="async"><span class="segno">Prima</span></div>
-        <div><img src="assets/img/rose-dopo-640.webp" width="640" height="934" alt="Dopo: rose ombreggiate con un mandala a puntini accanto" loading="lazy" decoding="async"><span class="segno">Dopo</span></div>
-      </div>
-      <div><h3>Restyling</h3><p>A volte è meglio non coprire. Il vecchio tatuaggio resta e si migliora: qui le rose hanno preso ombre e dettagli, con un mandala accanto.</p></div>
-    </article>
-    <article>
-      <div class="evidenza__foto rivela"><img class="pos-cicatrice" src="assets/img/cicatrice.webp" width="539" height="323" alt="Fiori tatuati su una cicatrice" loading="lazy" decoding="async"></div>
-      <div><h3>Tatuaggi su cicatrici</h3><p>Ogni cicatrice è diversa. Si guarda di persona, con calma, e si decide insieme se tatuarla e come. A volte la risposta è aspettare.</p></div>
-    </article>
-  </div>
-  <ul class="stili">
-    <li><div class="rivela"><img src="assets/img/hamsa-320.webp" width="320" height="424" alt="" loading="lazy" decoding="async"></div><h3>Mandala e ornamentale</h3></li>
-    <li><div class="rivela"><img class="pos-peonie" src="assets/img/peonie.webp" width="479" height="354" alt="" loading="lazy" decoding="async"></div><h3>Floreale</h3></li>
-    <li><div class="rivela"><img src="assets/img/manica-geometrica-320.webp" width="320" height="474" alt="" loading="lazy" decoding="async"></div><h3>Geometrico e polinesiano</h3></li>
-    <li><div class="rivela"><img src="assets/img/mini-daruma.webp" width="247" height="247" alt="" loading="lazy" decoding="async"></div><h3>Giapponese</h3></li>
-    <li><div class="rivela"><img class="pos-tradizionale" src="assets/img/fabio-braccio-640.webp" width="640" height="797" alt="" loading="lazy" decoding="async"></div><h3>Tradizionale</h3></li>
-    <li><div class="rivela"><img class="pos-gatto" src="assets/img/gatto-320.webp" width="320" height="393" alt="" loading="lazy" decoding="async"></div><h3>Figure e animali</h3></li>
-  </ul>
+  <div class="stili" data-stili></div>
 </section>
 
 <!-- 4 · LAVORI (unica sezione scura) -->
@@ -139,20 +117,20 @@
 <!-- 6 · CONSULENZA -->
 <section class="sezione consulenza" id="consulenza" aria-labelledby="consulenza-titolo">
   <div class="consulenza__lato">
-    <h2 id="consulenza-titolo">Richiedi una consulenza</h2>
+    <h2 id="consulenza-titolo" tabindex="-1">Richiedi una consulenza</h2>
     <p>Raccontaci l’idea in poche righe. Il messaggio si apre su WhatsApp già scritto: lo rileggi e lo invii tu.</p>
     <div class="chiama">
       <p>Oppure chiama</p>
       <a data-tel></a>
     </div>
   </div>
-  <form class="modulo" data-modulo novalidate></form>
+  <form class="modulo pannello" data-modulo novalidate></form>
 </section>
 
 <!-- 7 · DOMANDE -->
 <section class="sezione domande" id="domande" aria-labelledby="domande-titolo">
   <h2 id="domande-titolo">Domande frequenti</h2>
-  <div class="domande__lista" data-domande></div>
+  <div class="domande__lista pannello" data-domande></div>
 </section>
 
 <!-- 8 · CONTATTI -->
@@ -176,6 +154,17 @@
 
 <nav class="barra" data-barra aria-label="Contatti rapidi"></nav>
 
+<!-- Vista di uno stile -->
+<dialog class="vista" data-vista aria-labelledby="vista-nome">
+  <div class="vista__barra"><button type="button" data-vista-chiudi><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Torna agli stili</button></div>
+  <div class="vista__testa">
+    <div class="vista__palco" data-vista-palco></div>
+    <div class="vista__testo"><h2 id="vista-nome" data-vista-nome tabindex="-1"></h2><p data-vista-frase></p></div>
+  </div>
+  <div class="vista__lavori" data-vista-lavori></div>
+  <div class="vista__fine"><a class="btn btn--pieno" href="#consulenza" data-vista-consulenza>Chiedi una consulenza</a></div>
+</dialog>
+
 <dialog class="lb" data-lb aria-label="Lavoro ingrandito">
   <button class="lb__chiudi" type="button" data-lb-chiudi aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <figure><img data-lb-img alt=""><figcaption><span data-lb-titolo></span><span data-lb-artista></span></figcaption></figure>
@@ -187,9 +176,9 @@
 </dialog>
 
 <noscript><p class="noscript">Per vedere i lavori e il modulo serve JavaScript. Puoi chiamarci al <a href="tel:+393295891283">329 589 1283</a>.</p></noscript>
-<script src="js/vendor/gsap.min.js?v=2" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=2" defer></script>
-<script src="config.js?v=2" defer></script>
-<script src="js/main.js?v=2" defer></script>
+<script src="js/vendor/gsap.min.js?v=3" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=3" defer></script>
+<script src="config.js?v=3" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>
