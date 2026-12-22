@@ -125,7 +125,7 @@
   $('[data-artisti]').innerHTML = C.artisti.map((a, i) => {
     const suoi = C.lavori.filter((l) => l.artista === a.id), l = suoi.find((x) => x.foto === a.foto), nome = a.nome.split(' ')[0];
     return `<article class="artista"><div class="artista__foto rivela" style="--r:${i * 90}ms"><button type="button" data-suoi="${a.id}" aria-label="Guarda i lavori di ${esc(a.nome)}"><img ${src(l)} sizes="(min-width: 900px) 30vw, 200px" width="${l.w}" height="${l.h}" alt="${esc(a.alt)}" loading="lazy" decoding="async"><span class="segno">${suoi.length > 1 ? `${suoi.length} lavori` : '1 lavoro'}</span></button></div>
-      <div><h3>${esc(a.nome)}</h3>${a.stile ? `<p>${esc(a.stile)}</p>` : '<p class="da-completare">Testo da completare con lo studio</p>'}
+      <div><h3>${esc(a.nome)}</h3>${a.stile ? `<p>${esc(a.stile)}</p>` : ''}
       <a class="link" href="#consulenza" data-scegli="${a.id}" aria-label="Chiedi una consulenza a ${esc(nome)}">Chiedi una consulenza</a></div></article>`;
   }).join('');
   $('[data-artisti]').addEventListener('click', (e) => {
@@ -143,17 +143,17 @@
     <div class="campo"><label for="m-zona">Zona del corpo</label><select id="m-zona" name="zona"><option value="">Scegli</option>${M.zone.map((z) => `<option>${esc(z)}</option>`).join('')}</select></div>
     <div class="campo"><label for="m-misura">Misura indicativa</label><select id="m-misura" name="misura"><option value="">Scegli</option>${M.misure.map((z) => `<option>${esc(z)}</option>`).join('')}</select></div>
     <div class="campo largo" data-c="idea"><label for="m-idea">La tua idea</label><textarea id="m-idea" name="idea" rows="3" maxlength="500" placeholder="Per esempio: una peonia sull’avambraccio, solo linee"></textarea></div>
-    <fieldset class="campo intero"><legend>Giorni che preferisci</legend><div class="scelte scelte--giorni">${pill('giorni', M.giorni, 'checkbox')}</div></fieldset>
+    <div class="campo intero"><label for="m-quando">Quando preferiresti venire?</label><input id="m-quando" name="quando" type="text" autocomplete="off" maxlength="120" placeholder="Per esempio: di pomeriggio"></div>
     <div class="campo intero" data-c="nome"><label for="m-nome">Il tuo nome</label><input id="m-nome" name="nome" type="text" autocomplete="given-name" maxlength="60"></div>
     <div class="largo"><button class="btn btn--pieno" type="submit">Prepara il messaggio su WhatsApp</button></div>
     <div class="largo"><p class="nota">Non scrivere qui informazioni sulla tua salute: se servono, se ne parla di persona.</p>
     <p class="nota">I dati inviati servono solo per rispondere alla tua richiesta. <a href="privacy.html">Leggi l’informativa privacy</a>.</p></div>`;
   function messaggio() {
-    const d = new FormData(F), v = (k) => String(d.get(k) || '').trim(), gg = d.getAll('giorni');
+    const d = new FormData(F), v = (k) => String(d.get(k) || '').trim();
     return [`Ciao Tikitattoo! Sono ${v('nome')} e vorrei una consulenza.`, '',
       `Artista: ${v('artista') || 'consigliatemi voi'}`, `Tipo di lavoro: ${v('tipo')}`,
       v('zona') && `Zona: ${v('zona')}`, v('misura') && `Misura: ${v('misura')}`, `Idea: ${v('idea')}`,
-      gg.length && `Giorni preferiti: ${gg.join(', ')}`].filter((r) => r || r === '').join('\n');
+      v('quando') && `Quando: ${v('quando')}`].filter((r, i) => r || i === 1).join('\n');
   }
   const errore = (k, t) => {
     const c = $(`[data-c="${k}"]`, F), f = $('input, textarea', c); c.classList.toggle('is-errore', !!t); let e = $('.errore', c);

@@ -23,9 +23,9 @@ window.CONFIG = {
     aggiornamentoPrivacy: "22 dicembre 2026"
   },
 
-  /* foto: file in assets/img · stile: riga sotto il nome (vuota = "testo da completare con lo studio") */
+  /* foto: file in assets/img · stile: riga sotto il nome (vuota = non compare) */
   artisti: [
-    { id: "serena", nome: "Serena Palmieri", foto: "peonie", alt: "Peonie a linea sottile sul braccio, di Serena Palmieri", stile: "" },                                          // DA CONFERMARE
+    { id: "serena", nome: "Serena Palmieri", foto: "peonie", alt: "Peonie a linea sottile sul braccio, di Serena Palmieri", stile: "" },
     { id: "francesca", nome: "Francesca De Angelis", foto: "manica-mandala", alt: "Mandala ornamentale sul braccio, di Francesca De Angelis", stile: "Ornamentale, puntinato e restyling." },
     { id: "fabio", nome: "Fabio Scala", foto: "fabio-schiena", alt: "Schiena in stile tradizionale con donna, cuore e catena, di Fabio Scala", stile: "Stile tradizionale." }
   ],
@@ -63,8 +63,7 @@ window.CONFIG = {
   modulo: {
     tipi: ["Tatuaggio nuovo", "Cover up", "Restyling", "Ne parliamo di persona"],
     zone: ["Braccio", "Avambraccio", "Polso o mano", "Spalla", "Schiena", "Petto o costato", "Pancia o fianco", "Coscia", "Polpaccio", "Caviglia o piede", "Altro", "Non so ancora"],
-    misure: ["Fino a 5 cm", "Da 5 a 15 cm", "Oltre 15 cm", "Non so ancora"],
-    giorni: ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab"]            // DA CONFERMARE · togliere i giorni di chiusura
+    misure: ["Fino a 5 cm", "Da 5 a 15 cm", "Oltre 15 cm", "Non so ancora"]
   },
 
   domande: [
